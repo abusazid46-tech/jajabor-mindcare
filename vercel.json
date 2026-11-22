@@ -4,7 +4,7 @@
   "functions": {
     "api/index.py": {
       "includeFiles": "backend/**",
-      "excludeFiles": "backend/venv/**",
+      "excludeFiles": "{node_modules/**,frontend/**,dist/**,src/**,public/**,.git/**,backend/venv/**,backend/.pytest_cache/**,backend/tests/**,scripts/**}",
       "maxDuration": 30
     }
   },
