@@ -1,0 +1,101 @@
+CallID,District,Block,Date,Category,Duration,AgeGroup,Gender,Urgency,ReferralNeeded
+TM-2026-BP-00001,Barpeta,Sarbhog,2026-09-22,Family & Relationship Conflict,249,15-24,Male,Routine Informational,No
+TM-2026-KM-00002,Kamrup Metro,Chandrapur,2026-11-11,Sleep Disturbance,249,15-24,Female,Moderate Emotional Distress,No
+TM-2026-KM-00003,Kamrup Metro,Dispur,2026-06-27,Sleep Disturbance,838,25-44,Female,Routine Informational,No
+TM-2026-BP-00004,Barpeta,Bajali,2026-05-28,Substance Misuse Support,648,25-44,Male,Routine Informational,No
+TM-2026-KM-00005,Kamrup Metro,Guwahati Central,2026-11-11,General Anxiety & Somatic Concerns,1014,45-64,Female,Routine Informational,No
+TM-2026-KM-00006,Kamrup Metro,Dispur,2026-06-10,General Anxiety & Somatic Concerns,459,15-24,Male,Routine Informational,No
+TM-2026-KM-00007,Kamrup Metro,Chandrapur,2026-08-12,Sleep Disturbance,888,25-44,Male,Routine Informational,Yes
+TM-2026-KM-00008,Kamrup Metro,Sonapur,2026-11-01,Sleep Disturbance,364,25-44,Female,Urgent Professional Consultation,Yes
+TM-2026-KM-00009,Kamrup Metro,Dispur,2026-11-02,Depressive Mood Symptoms,886,25-44,Female,Moderate Emotional Distress,No
+TM-2026-KM-00010,Kamrup Metro,Chandrapur,2026-11-12,Sleep Disturbance,461,45-64,Female,Urgent Professional Consultation,Yes
+TM-2026-KM-00011,Kamrup Metro,Chandrapur,2026-08-21,Family & Relationship Conflict,326,45-64,Male,Urgent Professional Consultation,Yes
+TM-2026-KM-00012,Kamrup Metro,Guwahati Central,2026-11-05,General Anxiety & Somatic Concerns,799,45-64,Female,Routine Informational,No
+TM-2026-BP-00013,Barpeta,Bajali,2026-08-20,Depressive Mood Symptoms,501,25-44,Female,Routine Informational,No
+TM-2026-KM-00014,Kamrup Metro,Dispur,2026-11-16,Sleep Disturbance,973,15-24,Male,Moderate Emotional Distress,Yes
+TM-2026-BP-00015,Barpeta,Bajali,2026-09-29,Family & Relationship Conflict,1053,15-24,Male,Routine Informational,Yes
+TM-2026-KM-00016,Kamrup Metro,Guwahati Central,2026-08-01,Stress & Academic Pressure,863,45-64,Male,Urgent Professional Consultation,Yes
+TM-2026-BP-00017,Barpeta,Barpeta Town,2026-07-05,Family & Relationship Conflict,897,15-24,Female,Routine Informational,No
+TM-2026-KM-00018,Kamrup Metro,Guwahati Central,2026-10-22,General Anxiety & Somatic Concerns,766,45-64,Female,Routine Informational,No
+TM-2026-KM-00019,Kamrup Metro,Guwahati Central,2026-06-19,Stress & Academic Pressure,600,15-24,Female,Moderate Emotional Distress,No
+TM-2026-BP-00020,Barpeta,Barpeta Town,2026-10-21,Depressive Mood Symptoms,1079,25-44,Female,Moderate Emotional Distress,No
+TM-2026-KM-00021,Kamrup Metro,Chandrapur,2026-07-17,Stress & Academic Pressure,1137,45-64,Male,Routine Informational,Yes
+TM-2026-KM-00022,Kamrup Metro,Sonapur,2026-11-02,Depressive Mood Symptoms,809,15-24,Male,Routine Informational,No
+TM-2026-BP-00023,Barpeta,Howly,2026-06-24,Family & Relationship Conflict,1042,15-24,Male,Moderate Emotional Distress,No
+TM-2026-KM-00024,Kamrup Metro,Dispur,2026-11-11,Sleep Disturbance,812,45-64,Female,Routine Informational,No
+TM-2026-KM-00025,Kamrup Metro,Sonapur,2026-06-11,Depressive Mood Symptoms,254,25-44,Male,Moderate Emotional Distress,No
+TM-2026-KM-00026,Kamrup Metro,Chandrapur,2026-08-08,Substance Misuse Support,506,25-44,Female,Routine Informational,No
+TM-2026-KM-00027,Kamrup Metro,Guwahati Central,2026-08-20,Family & Relationship Conflict,433,25-44,Female,Routine Informational,No
+TM-2026-KM-00028,Kamrup Metro,Dispur,2026-09-09,Substance Misuse Support,1103,45-64,Female,Urgent Professional Consultation,Yes
+TM-2026-KM-00029,Kamrup Metro,Sonapur,2026-10-05,General Anxiety & Somatic Concerns,203,25-44,Male,Routine Informational,No
+TM-2026-KM-00030,Kamrup Metro,Chandrapur,2026-09-22,General Anxiety & Somatic Concerns,1043,25-44,Female,Routine Informational,No
+TM-2026-KM-00031,Kamrup Metro,Dispur,2026-10-26,Substance Misuse Support,226,15-24,Female,Routine Informational,No
+TM-2026-KM-00032,Kamrup Metro,Guwahati Central,2026-08-22,Family & Relationship Conflict,1025,15-24,Female,Routine Informational,No
+TM-2026-KM-00033,Kamrup Metro,Dispur,2026-08-14,Depressive Mood Symptoms,953,45-64,Female,Urgent Professional Consultation,Yes
+TM-2026-KM-00034,Kamrup Metro,Chandrapur,2026-07-17,Stress & Academic Pressure,647,15-24,Female,Routine Informational,No
+TM-2026-BP-00035,Barpeta,Howly,2026-08-31,Family & Relationship Conflict,787,15-24,Female,Moderate Emotional Distress,No
+TM-2026-BP-00036,Barpeta,Bajali,2026-07-01,Depressive Mood Symptoms,606,25-44,Female,Routine Informational,Yes
+TM-2026-BP-00037,Barpeta,Barpeta Town,2026-06-23,Substance Misuse Support,772,15-24,Male,Urgent Professional Consultation,Yes
+TM-2026-BP-00038,Barpeta,Barpeta Town,2026-06-26,Substance Misuse Support,331,15-24,Male,Moderate Emotional Distress,No
+TM-2026-KM-00039,Kamrup Metro,Dispur,2026-10-05,Stress & Academic Pressure,693,25-44,Female,Routine Informational,Yes
+TM-2026-BP-00040,Barpeta,Barpeta Town,2026-05-26,General Anxiety & Somatic Concerns,669,25-44,Male,Urgent Professional Consultation,Yes
+TM-2026-KM-00041,Kamrup Metro,Guwahati Central,2026-07-28,Family & Relationship Conflict,838,15-24,Female,Moderate Emotional Distress,No
+TM-2026-BP-00042,Barpeta,Bajali,2026-10-04,General Anxiety & Somatic Concerns,1185,15-24,Female,Urgent Professional Consultation,Yes
+TM-2026-KM-00043,Kamrup Metro,Guwahati Central,2026-05-30,Sleep Disturbance,918,25-44,Female,Routine Informational,No
+TM-2026-KM-00044,Kamrup Metro,Dispur,2026-06-29,Sleep Disturbance,971,25-44,Male,Routine Informational,No
+TM-2026-KM-00045,Kamrup Metro,Dispur,2026-09-10,Sleep Disturbance,399,15-24,Male,Moderate Emotional Distress,No
+TM-2026-BP-00046,Barpeta,Sarbhog,2026-07-02,Sleep Disturbance,231,15-24,Female,Moderate Emotional Distress,No
+TM-2026-BP-00047,Barpeta,Howly,2026-11-09,Stress & Academic Pressure,185,15-24,Male,Routine Informational,No
+TM-2026-KM-00048,Kamrup Metro,Chandrapur,2026-07-23,Sleep Disturbance,1109,15-24,Male,Routine Informational,No
+TM-2026-BP-00049,Barpeta,Howly,2026-07-09,Sleep Disturbance,1083,25-44,Male,Moderate Emotional Distress,Yes
+TM-2026-KM-00050,Kamrup Metro,Chandrapur,2026-07-19,General Anxiety & Somatic Concerns,1077,65+,Male,Urgent Professional Consultation,Yes
+TM-2026-KM-00051,Kamrup Metro,Sonapur,2026-06-30,Family & Relationship Conflict,736,15-24,Undisclosed,Routine Informational,No
+TM-2026-KM-00052,Kamrup Metro,Chandrapur,2026-09-14,General Anxiety & Somatic Concerns,915,45-64,Female,Moderate Emotional Distress,No
+TM-2026-KM-00053,Kamrup Metro,Sonapur,2026-09-08,Family & Relationship Conflict,595,25-44,Female,Moderate Emotional Distress,No
+TM-2026-BP-00054,Barpeta,Sarbhog,2026-10-31,Substance Misuse Support,434,25-44,Female,Routine Informational,No
+TM-2026-KM-00055,Kamrup Metro,Chandrapur,2026-09-23,Substance Misuse Support,191,25-44,Male,Routine Informational,No
+TM-2026-BP-00056,Barpeta,Sarbhog,2026-05-29,General Anxiety & Somatic Concerns,694,15-24,Female,Routine Informational,No
+TM-2026-BP-00057,Barpeta,Barpeta Town,2026-06-12,Depressive Mood Symptoms,669,15-24,Female,Urgent Professional Consultation,Yes
+TM-2026-KM-00058,Kamrup Metro,Sonapur,2026-08-08,Sleep Disturbance,403,25-44,Female,Routine Informational,No
+TM-2026-BP-00059,Barpeta,Barpeta Town,2026-07-11,Substance Misuse Support,1028,25-44,Female,Moderate Emotional Distress,Yes
+TM-2026-BP-00060,Barpeta,Howly,2026-10-11,Depressive Mood Symptoms,680,45-64,Female,Moderate Emotional Distress,No
+TM-2026-BP-00061,Barpeta,Bajali,2026-11-08,Substance Misuse Support,868,15-24,Female,Routine Informational,No
+TM-2026-BP-00062,Barpeta,Barpeta Town,2026-08-13,Depressive Mood Symptoms,532,45-64,Male,Routine Informational,Yes
+TM-2026-BP-00063,Barpeta,Barpeta Town,2026-11-05,Substance Misuse Support,1181,15-24,Female,Moderate Emotional Distress,No
+TM-2026-KM-00064,Kamrup Metro,Chandrapur,2026-07-31,Substance Misuse Support,849,15-24,Male,Moderate Emotional Distress,No
+TM-2026-KM-00065,Kamrup Metro,Guwahati Central,2026-07-08,Substance Misuse Support,203,25-44,Male,Routine Informational,Yes
+TM-2026-KM-00066,Kamrup Metro,Chandrapur,2026-07-09,Substance Misuse Support,1139,45-64,Female,Routine Informational,No
+TM-2026-KM-00067,Kamrup Metro,Chandrapur,2026-06-18,Stress & Academic Pressure,868,15-24,Female,Routine Informational,No
+TM-2026-KM-00068,Kamrup Metro,Dispur,2026-08-12,Substance Misuse Support,695,15-24,Female,Moderate Emotional Distress,Yes
+TM-2026-KM-00069,Kamrup Metro,Sonapur,2026-06-28,Family & Relationship Conflict,1189,45-64,Male,Routine Informational,No
+TM-2026-KM-00070,Kamrup Metro,Sonapur,2026-09-13,Stress & Academic Pressure,875,25-44,Male,Moderate Emotional Distress,Yes
+TM-2026-BP-00071,Barpeta,Bajali,2026-11-10,Depressive Mood Symptoms,606,65+,Male,Moderate Emotional Distress,No
+TM-2026-KM-00072,Kamrup Metro,Sonapur,2026-08-18,General Anxiety & Somatic Concerns,904,25-44,Female,Moderate Emotional Distress,No
+TM-2026-KM-00073,Kamrup Metro,Dispur,2026-07-02,Substance Misuse Support,388,65+,Male,Routine Informational,No
+TM-2026-BP-00074,Barpeta,Barpeta Town,2026-07-30,Depressive Mood Symptoms,869,15-24,Male,Routine Informational,No
+TM-2026-KM-00075,Kamrup Metro,Guwahati Central,2026-06-25,Sleep Disturbance,490,25-44,Female,Routine Informational,No
+TM-2026-KM-00076,Kamrup Metro,Guwahati Central,2026-10-23,Sleep Disturbance,389,65+,Female,Routine Informational,No
+TM-2026-KM-00077,Kamrup Metro,Sonapur,2026-09-11,Substance Misuse Support,1083,25-44,Male,Routine Informational,No
+TM-2026-KM-00078,Kamrup Metro,Dispur,2026-07-25,Depressive Mood Symptoms,406,45-64,Female,Routine Informational,No
+TM-2026-KM-00079,Kamrup Metro,Sonapur,2026-07-04,Family & Relationship Conflict,568,25-44,Female,Routine Informational,No
+TM-2026-KM-00080,Kamrup Metro,Sonapur,2026-09-18,Substance Misuse Support,994,65+,Male,Routine Informational,Yes
+TM-2026-KM-00081,Kamrup Metro,Guwahati Central,2026-07-06,Substance Misuse Support,1160,15-24,Male,Urgent Professional Consultation,Yes
+TM-2026-BP-00082,Barpeta,Barpeta Town,2026-11-03,Sleep Disturbance,249,15-24,Female,Routine Informational,No
+TM-2026-KM-00083,Kamrup Metro,Guwahati Central,2026-07-16,Substance Misuse Support,674,15-24,Male,Moderate Emotional Distress,No
+TM-2026-KM-00084,Kamrup Metro,Dispur,2026-07-09,Family & Relationship Conflict,473,15-24,Female,Moderate Emotional Distress,No
+TM-2026-BP-00085,Barpeta,Bajali,2026-10-08,Stress & Academic Pressure,438,45-64,Male,Routine Informational,No
+TM-2026-KM-00086,Kamrup Metro,Chandrapur,2026-11-02,Depressive Mood Symptoms,487,65+,Female,Routine Informational,No
+TM-2026-BP-00087,Barpeta,Barpeta Town,2026-10-30,Substance Misuse Support,355,15-24,Male,Routine Informational,Yes
+TM-2026-KM-00088,Kamrup Metro,Chandrapur,2026-06-10,Depressive Mood Symptoms,223,25-44,Male,Routine Informational,No
+TM-2026-KM-00089,Kamrup Metro,Chandrapur,2026-09-14,Stress & Academic Pressure,853,45-64,Male,Routine Informational,No
+TM-2026-KM-00090,Kamrup Metro,Sonapur,2026-11-18,General Anxiety & Somatic Concerns,258,25-44,Male,Moderate Emotional Distress,No
+TM-2026-KM-00091,Kamrup Metro,Guwahati Central,2026-06-30,Substance Misuse Support,989,25-44,Male,Routine Informational,No
+TM-2026-BP-00092,Barpeta,Sarbhog,2026-11-09,Stress & Academic Pressure,1157,25-44,Male,Routine Informational,No
+TM-2026-KM-00093,Kamrup Metro,Dispur,2026-06-13,Depressive Mood Symptoms,564,45-64,Female,Routine Informational,No
+TM-2026-KM-00094,Kamrup Metro,Chandrapur,2026-11-01,Family & Relationship Conflict,569,15-24,Female,Routine Informational,No
+TM-2026-BP-00095,Barpeta,Bajali,2026-09-02,Depressive Mood Symptoms,456,15-24,Female,Routine Informational,No
+TM-2026-KM-00096,Kamrup Metro,Dispur,2026-10-06,Substance Misuse Support,542,25-44,Male,Routine Informational,Yes
+TM-2026-BP-00097,Barpeta,Sarbhog,2026-08-16,Stress & Academic Pressure,1106,15-24,Female,Routine Informational,No
+TM-2026-BP-00098,Barpeta,Howly,2026-05-31,Substance Misuse Support,351,15-24,Female,Routine Informational,Yes
+TM-2026-KM-00099,Kamrup Metro,Chandrapur,2026-09-07,Substance Misuse Support,918,45-64,Female,Urgent Professional Consultation,Yes
+TM-2026-BP-00100,Barpeta,Howly,2026-07-28,Stress & Academic Pressure,569,15-24,Female,Routine Informational,No

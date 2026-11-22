@@ -1,0 +1,9 @@
+{
+  "name": "jajabor-mindcare",
+  "version": "1.0.0",
+  "description": "AI-Powered Mental Health Early Identification & Service Planning Platform - NESFIC-D-29",
+  "private": true,
+  "scripts": {
+    "build": "npm --prefix frontend install && npm --prefix frontend run build"
+  }
+}

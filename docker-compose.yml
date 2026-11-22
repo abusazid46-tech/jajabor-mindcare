@@ -1,0 +1,45 @@
+version: '3.8'
+
+services:
+  db:
+    image: postgres:15-alpine
+    container_name: mindcare_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: mindcare_user
+      POSTGRES_PASSWORD: mindcare_password
+      POSTGRES_DB: mindcare_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: mindcare_backend
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: postgresql://mindcare_user:mindcare_password@db:5432/mindcare_db
+      SECRET_KEY: production-grade-secret-key-jajabor-nesfic-2026-nhm-assam
+      DEMO_MODE: "true"
+    ports:
+      - "8000:8000"
+    depends_on:
+      - db
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: mindcare_frontend
+    restart: unless-stopped
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+
+volumes:
+  postgres_data:
+
