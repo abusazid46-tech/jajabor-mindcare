@@ -9,17 +9,27 @@ if BACKEND_DIR not in sys.path:
 
 # Import the existing FastAPI application
 from app.main import app
+from starlette.responses import JSONResponse
 
-# Add a healthcheck / landing endpoint for direct /api checks
-@app.get("/api")
-def vercel_api_root():
+# Add debug / path reflection endpoint
+@app.api_route("/api/debug", methods=["GET", "POST"])
+@app.api_route("/debug", methods=["GET", "POST"])
+def vercel_debug(request: None = None):
+    routes = [getattr(r, "path", str(r)) for r in app.routes]
+    return {
+        "status": "online",
+        "service": "Jajabor MindCare Intelligence API",
+        "routes_count": len(routes),
+        "sample_routes": routes[:15]
+    }
+
+@app.api_route("/api", methods=["GET"])
+@app.api_route("/", methods=["GET"])
+def vercel_root():
     return {
         "status": "online",
         "service": "Jajabor MindCare Intelligence API",
         "version": "1.0.0",
         "platform": "Vercel Serverless ASGI",
-        "challenge": "NESFIC-D-29",
-        "client": "National Health Mission, Assam",
-        "organization": "Jajabor AI, Guwahati, Assam",
-        "disclaimer": "AI-assisted decision-support system. Synthetic demonstration data."
+        "challenge": "NESFIC-D-29"
     }
