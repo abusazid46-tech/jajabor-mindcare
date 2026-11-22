@@ -1,7 +1,8 @@
 import os
 import sys
+from starlette.types import ASGIApp, Scope, Receive, Send
 
-# Ensure backend root is in sys.path
+# Add backend directory to sys.path
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BACKEND_DIR = os.path.join(BASE_DIR, "backend")
 if BACKEND_DIR not in sys.path:
@@ -9,27 +10,32 @@ if BACKEND_DIR not in sys.path:
 
 # Import the existing FastAPI application
 from app.main import app
-from starlette.responses import JSONResponse
 
-# Add debug / path reflection endpoint
-@app.api_route("/api/debug", methods=["GET", "POST"])
-@app.api_route("/debug", methods=["GET", "POST"])
-def vercel_debug(request: None = None):
-    routes = [getattr(r, "path", str(r)) for r in app.routes]
-    return {
-        "status": "online",
-        "service": "Jajabor MindCare Intelligence API",
-        "routes_count": len(routes),
-        "sample_routes": routes[:15]
-    }
+class EnsureApiPrefixMiddleware:
+    """
+    Ensures routes match whether Vercel passes the request with or without the /api prefix.
+    """
+    def __init__(self, app: ASGIApp):
+        self.app = app
+
+    async def __call__(self, scope: Scope, receive: Receive, send: Send):
+        if scope["type"] == "http":
+            path = scope.get("path", "")
+            if not path.startswith("/api"):
+                scope["path"] = "/api" + path
+        await self.app(scope, receive, send)
+
+app.add_middleware(EnsureApiPrefixMiddleware)
 
 @app.api_route("/api", methods=["GET"])
-@app.api_route("/", methods=["GET"])
+@app.api_route("/api/", methods=["GET"])
 def vercel_root():
     return {
         "status": "online",
         "service": "Jajabor MindCare Intelligence API",
         "version": "1.0.0",
         "platform": "Vercel Serverless ASGI",
-        "challenge": "NESFIC-D-29"
+        "challenge": "NESFIC-D-29",
+        "client": "National Health Mission, Assam",
+        "organization": "Jajabor AI, Guwahati"
     }
