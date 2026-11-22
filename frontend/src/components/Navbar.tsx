@@ -10,20 +10,20 @@ interface NavbarProps {
 
 export const Navbar: React.FC<NavbarProps> = ({ user, onLogout, onSwitchRole }) => {
   const roleDisplayNames: Record<string, string> = {
-    state_admin: 'State Administrator (NHM)',
-    district_manager: 'District Programme Manager',
-    counsellor: 'Healthcare Professional / Counsellor',
-    data_analyst: 'Public Health Data Analyst',
-    system_admin: 'System & Security Admin',
+    state_admin: 'State Administrator (Statewide Demo)',
+    district_manager: 'District Programme Manager (District Demo)',
+    counsellor: 'Healthcare Professional / Counsellor [DEMO]',
+    data_analyst: 'Public Health Data Analyst [DEMO]',
+    system_admin: 'System & Security Admin [DEMO]',
   };
 
   const demoAccounts = [
-    { email: 'state.admin@nhm.assam.gov.in', label: 'State Administrator (Statewide)' },
-    { email: 'kamrup.manager@nhm.assam.gov.in', label: 'DPM Kamrup Metro (District)' },
-    { email: 'barpeta.manager@nhm.assam.gov.in', label: 'DPM Barpeta (District)' },
-    { email: 'counsellor.gmch@nhm.assam.gov.in', label: 'Senior Counsellor (GMCH Unit)' },
-    { email: 'data.analyst@nhm.assam.gov.in', label: 'Data Analyst (Analytics & Ingestion)' },
-    { email: 'system.admin@nhm.assam.gov.in', label: 'System Admin (Security & Audit)' },
+    { email: 'state.admin.demo@example.org', label: 'State Admin [DEMO] (Statewide Overview)' },
+    { email: 'kamrup.manager.demo@example.org', label: 'DPM Kamrup [DEMO] (Kamrup Metro Locked)' },
+    { email: 'barpeta.manager.demo@example.org', label: 'DPM Barpeta [DEMO] (Barpeta Locked)' },
+    { email: 'counsellor.demo@example.org', label: 'Senior Counsellor [DEMO] (Referral Intake)' },
+    { email: 'data.analyst.demo@example.org', label: 'Data Analyst [DEMO] (Telemetry & Models)' },
+    { email: 'system.admin.demo@example.org', label: 'System Admin [DEMO] (Security & Audit)' },
   ];
 
   return (
@@ -40,8 +40,8 @@ export const Navbar: React.FC<NavbarProps> = ({ user, onLogout, onSwitchRole }) 
                 <span className="text-xs uppercase font-bold tracking-widest text-teal-400">
                   Jajabor AI
                 </span>
-                <span className="text-[10px] bg-slate-800 text-slate-300 px-1.5 py-0.5 rounded font-mono">
-                  NHM ASSAM
+                <span className="text-[10px] bg-slate-800 text-teal-300 px-1.5 py-0.5 rounded font-mono border border-slate-700">
+                  NESFIC-D-29 DEMO
                 </span>
               </div>
               <h1 className="text-base sm:text-lg font-bold tracking-tight text-white flex items-center space-x-1.5">

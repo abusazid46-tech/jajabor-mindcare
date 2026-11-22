@@ -89,9 +89,9 @@ export const SystemSettingsView: React.FC<SystemSettingsViewProps> = ({ currentU
         <Info className="w-5 h-5 text-teal-400 shrink-0 mt-0.5" />
         <div className="text-xs">
           <span className="font-bold text-teal-300 block mb-0.5">
-            DPDPA 2023 ALIGNMENT & PRIVACY NOTICE
+            PRIVACY, SECURITY & DECISION-SUPPORT NOTICE
           </span>
-          Privacy controls implemented across Jajabor MindCare Intelligence (cryptographic pseudonyms `PSEUDO-AS-XXXX`, purpose limitation, data minimisation, and consent logging) are engineered for applicable statutory alignment with Digital Personal Data Protection Act (DPDPA) 2023 principles. They do not constitute certified regulatory accreditation or clinical diagnostic certification.
+          This demonstration platform uses synthetic records. It is designed with privacy-conscious controls and does not perform autonomous clinical diagnosis or replace qualified mental-health professionals. Controls implemented across Jajabor MindCare Intelligence (pseudonyms `PSEUDO-AS-XXXX`, purpose limitation, data minimisation, and consent logging) are engineered for applicable statutory alignment and do not constitute certified regulatory accreditation or clinical diagnostic certification.
         </div>
       </div>
 
@@ -178,7 +178,7 @@ export const SystemSettingsView: React.FC<SystemSettingsViewProps> = ({ currentU
           <div className="flex items-center space-x-2 border-b border-slate-100 pb-2">
             <Shield className="w-4 h-4 text-emerald-600" />
             <h3 className="text-sm font-bold text-slate-900">
-              DPDPA Alignment & Data Minimisation Policies
+              Privacy-Conscious Policies & Data Minimisation
             </h3>
           </div>
 

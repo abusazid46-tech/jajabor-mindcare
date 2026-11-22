@@ -12,7 +12,7 @@ export const DisclaimerBanner: React.FC = () => {
       </div>
       <div className="flex items-center space-x-3 text-slate-900 font-medium">
         <span className="hidden md:inline">
-          DPDPA 2023 Aligned Decision-Support Architecture
+          Privacy-Conscious Decision-Support Architecture (NESFIC-D-29 Prototype)
         </span>
         <span className="bg-slate-950/20 px-2 py-0.5 rounded text-[11px] font-bold">
           NESFIC-D-29

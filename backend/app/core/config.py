@@ -31,7 +31,7 @@ class Settings(BaseSettings):
     PROJECT_VERSION: str = "1.0.0"
     CHALLENGE_ID: str = "NESFIC-D-29"
     ORGANIZATION: str = "Jajabor AI, Guwahati, Assam, India"
-    TARGET_DEPT: str = "National Health Mission, Assam | Health & Family Welfare Department"
+    TARGET_DEPT: str = "Proposed for: National Health Mission, Assam (Challenge NESFIC-D-29 | Administrative Demonstration Prototype)"
     API_V1_STR: str = "/api/v1"
     
     SECRET_KEY: str = os.getenv("SECRET_KEY", "jajabor-mindcare-secret-key-nesfic-2026-production-grade")
@@ -49,7 +49,7 @@ class Settings(BaseSettings):
     ]
     
     DEMO_MODE: bool = True
-    DATA_DISCLAIMER: str = "SYNTHETIC DEMONSTRATION DATA — NOT ACTUAL PATIENT OR GOVERNMENT DATA."
+    DATA_DISCLAIMER: str = "SYNTHETIC DEMONSTRATION DATA — NOT ACTUAL PATIENT OR GOVERNMENT DATA. Developed by Jajabor AI, Guwahati, as an independent technology prototype for NESFIC-D-29. Not an official government application."
     
     PILOT_DISTRICTS: List[str] = ["Kamrup Metro", "Barpeta"]
 

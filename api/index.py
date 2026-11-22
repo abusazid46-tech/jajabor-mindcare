@@ -35,7 +35,8 @@ def vercel_root():
         "service": "Jajabor MindCare Intelligence API",
         "version": "1.0.0",
         "platform": "Vercel Serverless ASGI",
-        "challenge": "NESFIC-D-29",
-        "client": "National Health Mission, Assam",
-        "organization": "Jajabor AI, Guwahati"
+        "challenge": "NESFIC-D-29 | Administrative Demonstration Prototype",
+        "proposed_for": "National Health Mission, Assam",
+        "organization": "Jajabor AI, Guwahati, Assam",
+        "disclaimer": "Developed by Jajabor AI, Guwahati, as an independent technology prototype for NESFIC-D-29. Not an official government application."
     }

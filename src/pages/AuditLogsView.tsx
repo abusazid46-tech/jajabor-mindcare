@@ -112,7 +112,7 @@ export const AuditLogsView: React.FC = () => {
       <div className="bg-white rounded-xl border border-slate-200 p-4 shadow-sm flex flex-wrap items-center justify-between gap-4">
         <div>
           <span className="text-xs font-bold text-teal-600 uppercase tracking-wider">
-            Governance & DPDPA 2023 Principles
+            Governance & Privacy-Conscious Principles
           </span>
           <h2 className="text-xl font-bold text-slate-900 tracking-tight flex items-center space-x-2">
             <ShieldAlert className="w-5 h-5 text-teal-600" />

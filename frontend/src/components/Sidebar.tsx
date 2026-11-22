@@ -112,7 +112,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
       id: 'audit' as NavItem,
       label: 'Governance Audit Logs',
       icon: ShieldAlert,
-      description: 'DPDPA 2023 compliance audit trail',
+      description: 'Privacy-conscious access & audit trail',
       roles: ['state_admin', 'system_admin'],
     },
     {
