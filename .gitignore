@@ -22,3 +22,26 @@ frontend/dist/
 
 # Logs
 *.log
+
+# Added for safe public GitHub backup
+.env
+.env.*
+!.env.example
+!.env.sample
+*.pem
+*.key
+credentials*.json
+service-account*.json
+node_modules/
+.next/
+dist/
+build/
+.vercel/
+.turbo/
+__pycache__/
+*.pyc
+.venv/
+venv/
+vendor/
+.DS_Store
+Thumbs.db

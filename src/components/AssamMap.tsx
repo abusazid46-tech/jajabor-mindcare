@@ -33,14 +33,22 @@ export const AssamMap: React.FC<AssamMapProps> = ({
 
   return (
     <div className="bg-white rounded-xl border border-slate-200 p-4 shadow-sm">
+      {/* Schematic Map Notice */}
+      <div className="mb-3 bg-slate-50 border border-slate-200 rounded-lg p-2.5 flex items-center space-x-2 text-xs text-slate-600">
+        <Info className="w-4 h-4 text-teal-600 shrink-0" />
+        <span>
+          <strong>Administrative Disclaimer:</strong> Schematic representation for administrative demonstration. Full GIS boundary mapping to be integrated in production phase.
+        </span>
+      </div>
+
       <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
         <div>
           <h3 className="text-sm font-bold text-slate-900 flex items-center space-x-1.5">
             <MapPin className="w-4 h-4 text-teal-600" />
-            <span>Assam Geographical Service Intelligence Map</span>
+            <span>Illustrative Assam District Intelligence Map</span>
           </h3>
           <p className="text-xs text-slate-500">
-            Interactive Pilot: Kamrup Metro & Barpeta (Expandable to all 35 administrative districts)
+            Demonstration Scope: Kamrup Metro & Barpeta (Expandable to all administrative districts upon statewide rollout)
           </p>
         </div>
         {/* Legend */}
@@ -59,7 +67,7 @@ export const AssamMap: React.FC<AssamMapProps> = ({
           </div>
           <div className="flex items-center space-x-1">
             <span className="w-3 h-3 rounded-full bg-slate-300 inline-block"></span>
-            <span className="text-slate-400 font-medium">Future Pilot Expansion</span>
+            <span className="text-slate-400 font-medium">Future Statewide Expansion</span>
           </div>
         </div>
       </div>

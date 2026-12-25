@@ -167,7 +167,7 @@ export const App: React.FC = () => {
           )}
 
           {currentTab === 'audit' && (
-            <AuditLogsView />
+            <AuditLogsView currentUser={currentUser} />
           )}
 
           {currentTab === 'settings' && (

@@ -23,6 +23,8 @@ export const ReferralManagementView: React.FC<ReferralManagementViewProps> = ({ 
   const [referrals, setReferrals] = useState<ReferralRecord[]>([]);
   const [loading, setLoading] = useState(true);
   const [searchTerm, setSearchTerm] = useState('');
+  const [currentPage, setCurrentPage] = useState(1);
+  const pageSize = 25;
 
   // Filters
   const [district, setDistrict] = useState<string>(
@@ -72,6 +74,7 @@ export const ReferralManagementView: React.FC<ReferralManagementViewProps> = ({ 
   };
 
   useEffect(() => {
+    setCurrentPage(1);
     fetchReferrals();
   }, [district, referralStatus, followUpStatus]);
 
@@ -119,11 +122,11 @@ export const ReferralManagementView: React.FC<ReferralManagementViewProps> = ({ 
       <div className="bg-white rounded-xl border border-slate-200 p-4 shadow-sm flex flex-wrap items-center justify-between gap-4">
         <div>
           <span className="text-xs font-bold text-teal-600 uppercase tracking-wider">
-            Module 5: Patient Referral Coordination
+            Module 5: Referral & Follow-Up Coordination
           </span>
           <h2 className="text-xl font-bold text-slate-900 tracking-tight flex items-center space-x-2">
             <UserCheck className="w-5 h-5 text-teal-600" />
-            <span>Referral & Follow-Up Management</span>
+            <span>Demonstration Referral & Follow-Up Management</span>
           </h2>
           <p className="text-xs text-slate-500 mt-0.5">
             Pseudonymous referral tracking, telephonic check-in monitoring, and professional review notes.
@@ -136,7 +139,7 @@ export const ReferralManagementView: React.FC<ReferralManagementViewProps> = ({ 
             className="flex items-center space-x-1.5 px-3.5 py-2 bg-teal-600 hover:bg-teal-700 text-white rounded-lg text-xs font-bold transition shadow-sm"
           >
             <Plus className="w-3.5 h-3.5" />
-            <span>New Referral Coordination Entry</span>
+            <span>New Demonstration Referral</span>
           </button>
 
           <button
@@ -146,6 +149,40 @@ export const ReferralManagementView: React.FC<ReferralManagementViewProps> = ({ 
           >
             <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin' : ''}`} />
           </button>
+        </div>
+      </div>
+
+      {/* KPI Reconciliation Summary Bar */}
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+        <div className="bg-white p-3 rounded-xl border border-slate-200 shadow-2xs">
+          <div className="text-[11px] font-medium text-slate-500 uppercase">Total Referrals</div>
+          <div className="text-lg font-bold text-slate-900">
+            {referrals.length} <span className="text-[10px] font-normal text-slate-400">(KM: 86 | BP: 64)</span>
+          </div>
+        </div>
+        <div className="bg-white p-3 rounded-xl border border-emerald-200 shadow-2xs">
+          <div className="text-[11px] font-medium text-emerald-700 uppercase">Completed Follow-ups</div>
+          <div className="text-lg font-bold text-emerald-700">
+            {referrals.filter(r => r.follow_up_status === 'Completed').length}{' '}
+            <span className="text-[11px] font-normal text-emerald-600">
+              ({referrals.length > 0 ? (referrals.filter(r => r.follow_up_status === 'Completed').length / referrals.length * 100).toFixed(1) : 0}%)
+            </span>
+          </div>
+        </div>
+        <div className="bg-white p-3 rounded-xl border border-amber-200 shadow-2xs">
+          <div className="text-[11px] font-medium text-amber-700 uppercase">Pending / In Progress</div>
+          <div className="text-lg font-bold text-amber-700">
+            {referrals.filter(r => r.follow_up_status !== 'Completed').length}{' '}
+            <span className="text-[11px] font-normal text-amber-600">
+              ({referrals.length > 0 ? (referrals.filter(r => r.follow_up_status !== 'Completed').length / referrals.length * 100).toFixed(1) : 0}%)
+            </span>
+          </div>
+        </div>
+        <div className="bg-white p-3 rounded-xl border border-teal-200 shadow-2xs">
+          <div className="text-[11px] font-medium text-teal-700 uppercase">Benchmark Target</div>
+          <div className="text-lg font-bold text-teal-800">
+            80.0% <span className="text-[10px] font-normal text-slate-500">(NHM Goal)</span>
+          </div>
         </div>
       </div>
 
@@ -232,7 +269,7 @@ export const ReferralManagementView: React.FC<ReferralManagementViewProps> = ({ 
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100">
-              {filteredReferrals.slice(0, 50).map((ref) => (
+              {filteredReferrals.slice((currentPage - 1) * pageSize, currentPage * pageSize).map((ref) => (
                 <tr key={ref.id} className="hover:bg-slate-50/80 transition">
                   <td className="py-3 px-3 font-mono font-bold text-slate-900">{ref.referral_code}</td>
                   <td className="py-3 px-3 font-mono text-teal-700 font-semibold">{ref.pseudonym_id}</td>
@@ -289,11 +326,49 @@ export const ReferralManagementView: React.FC<ReferralManagementViewProps> = ({ 
             </tbody>
           </table>
         </div>
-        {filteredReferrals.length > 50 && (
-          <div className="p-3 bg-slate-50 text-center text-xs text-slate-500 border-t border-slate-200">
-            Displaying first 50 records of {filteredReferrals.length}. Use filters above to narrow your query.
+
+        {/* Functional Pagination Bar */}
+        <div className="p-3 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-600">
+          <div>
+            Showing <strong>{filteredReferrals.length === 0 ? 0 : (currentPage - 1) * pageSize + 1}</strong> to{' '}
+            <strong>{Math.min(currentPage * pageSize, filteredReferrals.length)}</strong> of{' '}
+            <strong>{filteredReferrals.length}</strong> records
           </div>
-        )}
+
+          <div className="flex items-center space-x-1">
+            <button
+              onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
+              disabled={currentPage === 1}
+              className="px-2.5 py-1 rounded border border-slate-300 bg-white font-medium hover:bg-slate-100 disabled:opacity-40 transition"
+            >
+              Previous
+            </button>
+
+            {Array.from({ length: Math.max(1, Math.ceil(filteredReferrals.length / pageSize)) }).map((_, idx) => (
+              <button
+                key={idx + 1}
+                onClick={() => setCurrentPage(idx + 1)}
+                className={`px-2.5 py-1 rounded border text-xs font-semibold transition ${
+                  currentPage === idx + 1
+                    ? 'bg-teal-600 text-white border-teal-600'
+                    : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-100'
+                }`}
+              >
+                {idx + 1}
+              </button>
+            ))}
+
+            <button
+              onClick={() =>
+                setCurrentPage((p) => Math.min(Math.ceil(filteredReferrals.length / pageSize), p + 1))
+              }
+              disabled={currentPage === Math.ceil(filteredReferrals.length / pageSize) || filteredReferrals.length === 0}
+              className="px-2.5 py-1 rounded border border-slate-300 bg-white font-medium hover:bg-slate-100 disabled:opacity-40 transition"
+            >
+              Next
+            </button>
+          </div>
+        </div>
       </div>
 
       {/* Update Status Modal */}

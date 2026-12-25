@@ -15,10 +15,29 @@ import {
   ArrowRight,
   Info
 } from 'lucide-react';
-import { AuditLog, PaginatedAuditLogResponse } from '../types';
+import { AuditLog, PaginatedAuditLogResponse, User as UserType } from '../types';
 import { api } from '../services/api';
 
-export const AuditLogsView: React.FC = () => {
+interface AuditLogsViewProps {
+  currentUser?: UserType;
+}
+
+export const AuditLogsView: React.FC<AuditLogsViewProps> = ({ currentUser }) => {
+  if (currentUser && currentUser.role !== 'state_admin' && currentUser.role !== 'system_admin') {
+    return (
+      <div className="bg-amber-50 border border-amber-300 rounded-xl p-8 text-center max-w-2xl mx-auto my-12">
+        <ShieldAlert className="w-12 h-12 text-amber-600 mx-auto mb-4" />
+        <h3 className="text-base font-bold text-slate-900 mb-2">Access Restricted: Security & Audit Role Required</h3>
+        <p className="text-xs text-slate-600 mb-4">
+          Governance audit log access is restricted to <strong>State Administrator</strong> and <strong>System Administrator</strong> roles. Your current demonstration role is <strong>{currentUser.role}</strong>.
+        </p>
+        <p className="text-xs text-slate-500">
+          Switch to State Admin or System Admin using the top role switcher to inspect the system audit trail.
+        </p>
+      </div>
+    );
+  }
+
   const [logs, setLogs] = useState<AuditLog[]>([]);
   const [total, setTotal] = useState(0);
   const [page, setPage] = useState(1);

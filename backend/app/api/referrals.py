@@ -18,7 +18,7 @@ def list_referrals(
     referral_status: Optional[str] = Query(None),
     follow_up_status: Optional[str] = Query(None),
     skip: int = 0,
-    limit: int = 100,
+    limit: int = 300,
     current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db)
 ) -> Any:

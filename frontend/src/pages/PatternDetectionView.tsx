@@ -124,7 +124,7 @@ export const PatternDetectionView: React.FC<PatternDetectionViewProps> = ({ curr
           </span>
           <h2 className="text-xl font-bold text-slate-900 tracking-tight flex items-center space-x-2">
             <AlertTriangle className="w-5 h-5 text-rose-600" />
-            <span>Early Identification & Pattern Detection</span>
+            <span>AI-Assisted Programme Pattern Detection</span>
           </h2>
           <p className="text-xs text-slate-500 mt-0.5">
             Z-score moving averages, Isolation Forest anomalies, and longitudinal service demand deviation alerts.
@@ -138,7 +138,7 @@ export const PatternDetectionView: React.FC<PatternDetectionViewProps> = ({ curr
             className="flex items-center space-x-2 px-3.5 py-2 bg-rose-600 hover:bg-rose-700 text-white rounded-lg text-xs font-bold transition shadow-sm disabled:opacity-50"
           >
             <Play className={`w-3.5 h-3.5 ${runningModel ? 'animate-spin' : ''}`} />
-            <span>{runningModel ? 'Executing Models...' : 'Execute AI Detection Cycle'}</span>
+            <span>{runningModel ? 'Executing Models...' : 'Run Demonstration Analysis'}</span>
           </button>
 
           <button
@@ -157,6 +157,38 @@ export const PatternDetectionView: React.FC<PatternDetectionViewProps> = ({ curr
           <span>{notification}</span>
         </div>
       )}
+
+      {/* Reconciled Alert Status KPI Cards */}
+      <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
+        <div className="bg-white p-3 rounded-xl border border-slate-200 shadow-2xs">
+          <div className="text-[11px] font-medium text-slate-500 uppercase">Registered Alerts</div>
+          <div className="text-lg font-bold text-slate-900">{alerts.length} Total</div>
+        </div>
+        <div className="bg-white p-3 rounded-xl border border-rose-200 shadow-2xs">
+          <div className="text-[11px] font-medium text-rose-600 uppercase">Active Alerts</div>
+          <div className="text-lg font-bold text-rose-700">
+            {alerts.filter(a => a.review_status === 'Pending Review' || a.review_status === 'Under Investigation').length}
+          </div>
+        </div>
+        <div className="bg-white p-3 rounded-xl border border-amber-200 shadow-2xs">
+          <div className="text-[11px] font-medium text-amber-600 uppercase">Awaiting Review</div>
+          <div className="text-lg font-bold text-amber-700">
+            {alerts.filter(a => a.review_status === 'Pending Review').length}
+          </div>
+        </div>
+        <div className="bg-white p-3 rounded-xl border border-blue-200 shadow-2xs">
+          <div className="text-[11px] font-medium text-blue-600 uppercase">Investigating</div>
+          <div className="text-lg font-bold text-blue-700">
+            {alerts.filter(a => a.review_status === 'Under Investigation').length}
+          </div>
+        </div>
+        <div className="bg-white p-3 rounded-xl border border-slate-200 shadow-2xs">
+          <div className="text-[11px] font-medium text-slate-600 uppercase">Acknowledged</div>
+          <div className="text-lg font-bold text-slate-800">
+            {alerts.filter(a => a.review_status === 'Acknowledged').length}
+          </div>
+        </div>
+      </div>
 
       {/* Safety Boundary Callout */}
       <div className="bg-slate-900 text-slate-200 rounded-xl p-4 border border-slate-800 shadow-sm flex items-start space-x-3">

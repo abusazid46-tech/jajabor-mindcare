@@ -118,7 +118,7 @@ export const OutreachPlanningView: React.FC<OutreachPlanningViewProps> = ({ curr
           </span>
           <h2 className="text-xl font-bold text-slate-900 tracking-tight flex items-center space-x-2">
             <CalendarCheck className="w-5 h-5 text-teal-600" />
-            <span>AI-Assisted Outreach Planning & Resource Allocation</span>
+            <span>Demonstration Planning Proposals & Outreach Scheduling</span>
           </h2>
           <p className="text-xs text-slate-500 mt-0.5">
             Evidence-based recommendations for community camps, counsellor reallocation, and follow-up tracking.
@@ -173,7 +173,7 @@ export const OutreachPlanningView: React.FC<OutreachPlanningViewProps> = ({ curr
           <div>
             <h3 className="text-sm font-bold text-slate-900 flex items-center space-x-1.5">
               <Sparkles className="w-4 h-4 text-teal-600" />
-              <span>AI Planning Engine Proposals ({recommendations.length})</span>
+              <span>Demonstration Planning Proposals ({recommendations.length})</span>
             </h3>
             <p className="text-xs text-slate-500">
               Generated from cross-referencing demand growth, facility utilization, and follow-up completion rates.
@@ -246,14 +246,14 @@ export const OutreachPlanningView: React.FC<OutreachPlanningViewProps> = ({ curr
 
                   <div className="bg-teal-50/60 p-2.5 rounded-lg border border-teal-100 text-teal-950">
                     <span className="font-bold text-teal-900 block text-[11px] mb-0.5">
-                      3. Suggested Intervention:
+                      3. Illustrative Planning Option:
                     </span>
                     {rec.suggested_intervention}
                   </div>
 
                   <div className="bg-blue-50/60 p-2.5 rounded-lg border border-blue-100 text-blue-950">
                     <span className="font-bold text-blue-900 block text-[11px] mb-0.5">
-                      4. Expected Operational Benefit:
+                      4. Potential Benefit – To Be Validated:
                     </span>
                     {rec.expected_operational_benefit}
                   </div>
@@ -306,7 +306,7 @@ export const OutreachPlanningView: React.FC<OutreachPlanningViewProps> = ({ curr
         <div className="flex items-center justify-between mb-3">
           <div>
             <h3 className="text-sm font-bold text-slate-900">
-              Community Outreach Camps & Awareness Sessions
+              Scheduled Outreach Pipeline (2 Demo Approved, 2 Awaiting Review — Total Reach: 790 Beneficiaries)
             </h3>
             <p className="text-xs text-slate-500">
               Scheduled mobile mental wellness camps across tea gardens, student clusters, and rural sub-centres.
@@ -366,7 +366,7 @@ export const OutreachPlanningView: React.FC<OutreachPlanningViewProps> = ({ curr
                           : 'bg-amber-100 text-amber-800'
                       }`}
                     >
-                      {camp.status}
+                      {camp.status === 'Approved' ? 'Demo Approved' : 'Awaiting Demo Review'}
                     </span>
                   </td>
                 </tr>

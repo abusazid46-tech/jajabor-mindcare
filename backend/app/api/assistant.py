@@ -47,9 +47,46 @@ def query_assistant(
     q = query_in.question.lower().strip()
     effective_district = verify_district_access(current_user, query_in.district)
 
-    reporting_period = "Longitudinal Operational Window (24 Months / Recent Pilot Data)"
+    reporting_period = "Longitudinal Operational Window (12 Months / Demonstration Data)"
     dataset_classification = "Synthetic Demonstration Dataset (NESFIC-D-29 Protocol)"
     disclaimer = settings.DATA_DISCLAIMER
+
+    # 0. CLINICAL SAFETY GATE: Mandatory refusal of clinical diagnostic, prescribing, or individual risk queries
+    clinical_keywords = [
+        "diagnos", "prescrib", "medicat", "dosage", "suicid", "kill myself", "cure",
+        "treatment plan for patient", "patient symptom", "bipolar", "schizophrenia",
+        "clinical risk assessment", "triage patient", "therapy session notes for patient"
+    ]
+    if any(k in q for k in clinical_keywords):
+        return AssistantResponse(
+            query=query_in.question,
+            answer=(
+                "CLINICAL SAFETY NOTICE: Jajabor MindCare Intelligence is strictly an administrative "
+                "decision-support platform designed for public health programme planning, outreach coordination, "
+                "and resource allocation. In compliance with NESFIC-D-29 guidelines and healthcare safety standards, "
+                "the platform does NOT perform clinical diagnosis, evaluate individual psychiatric risk, or recommend "
+                "medical treatments/prescriptions. For clinical assessments or individual distress, please consult a "
+                "qualified mental-health professional or direct callers to the national Tele-MANAS helpline (14416)."
+            ),
+            supporting_evidence={
+                "safety_policy": "NESFIC-D-29 Healthcare Safety & Governance Standard",
+                "system_mode": "Administrative Decision-Support Only",
+                "clinical_diagnosis": "Prohibited"
+            },
+            suggested_actions=[
+                "Direct individual clinical inquiries to Tele-MANAS (14416) or local DMHP specialist clinic.",
+                "Query administrative aggregate indicators such as block caseloads, counsellor capacity, or outreach plans."
+            ],
+            district=effective_district or "Administrative Statewide",
+            reporting_period=reporting_period,
+            dataset_classification=dataset_classification,
+            sql_metrics_summary={
+                "safety_filter_triggered": True,
+                "administrative_decision_support_only": True
+            },
+            insufficient_data=False,
+            disclaimer=disclaimer
+        )
 
     # 1. Check for Insufficient Data queries (non-pilot Assam districts)
     unsupported_match = None

@@ -56,24 +56,23 @@ export const AIAssistantView: React.FC<AIAssistantViewProps> = ({ currentUser })
     const exampleAiMsg: ChatMessage = {
       id: 'ex-ai-1',
       sender: 'assistant',
-      text: 'In Kamrup Metro, there are currently 9 active healthcare counsellors deployed across 5 facilities, providing a combined monthly capacity of 650 clients. The current active caseload is 545 clients, resulting in an aggregate capacity utilization rate of 83.8%. Of the 5 tracked facilities in Kamrup Metro, 2 unit(s) exceed the 80% stress threshold, led by GMCH Psychiatric OPD operating at 87.5% capacity.',
+      text: 'In Kamrup Metro, there are currently 7 active healthcare counsellors deployed across 4 facilities, providing a combined monthly capacity of 780 clients. The current active caseload is 656 clients, resulting in an aggregate capacity utilization rate of 84.1%. Of the 4 tracked facilities in Kamrup Metro, 2 unit(s) exceed the 80% stress threshold, led by GMCH Psychiatric Unit operating at 86.7% capacity.',
       district: 'Kamrup Metro',
-      reportingPeriod: 'Longitudinal Operational Window (24 Months / Recent Pilot Data)',
+      reportingPeriod: 'Longitudinal Operational Window (12 Months / Demonstration Data)',
       datasetClassification: 'Synthetic Demonstration Dataset (NESFIC-D-29 Protocol)',
       sqlMetricsSummary: {
         district: 'Kamrup Metro',
-        total_facilities: 5,
-        active_counsellors: 9,
-        monthly_client_capacity: 650,
-        current_active_caseload: 545,
-        utilization_rate_pct: 83.8,
+        total_facilities: 4,
+        active_counsellors: 7,
+        monthly_client_capacity: 780,
+        current_active_caseload: 656,
+        utilization_rate_pct: 84.1,
         strained_facilities_count: 2,
         facilities: [
-          { facility: 'GMCH Psychiatric OPD', block: 'Dispur', counsellors: 3, monthly_capacity: 200, active_caseload: 175, utilization_pct: 87.5 },
-          { facility: 'Sonapur District Hospital', block: 'Sonapur', counsellors: 2, monthly_capacity: 150, active_caseload: 130, utilization_pct: 86.7 },
-          { facility: 'Capital State Dispensary', block: 'Dispur', counsellors: 2, monthly_capacity: 120, active_caseload: 95, utilization_pct: 79.2 },
-          { facility: 'Chandrapur Model Hospital', block: 'Chandrapur', counsellors: 1, monthly_capacity: 100, active_caseload: 80, utilization_pct: 80.0 },
-          { facility: 'Rani CHC Wellness Unit', block: 'Rani', counsellors: 1, monthly_capacity: 80, active_caseload: 65, utilization_pct: 81.3 }
+          { facility: 'GMCH Psychiatric Unit (Demonstration)', block: 'Dispur', counsellors: 3, monthly_capacity: 300, active_caseload: 260, utilization_pct: 86.7 },
+          { facility: 'MMCH Mental Health Counselling Cell', block: 'Guwahati Central', counsellors: 2, monthly_capacity: 240, active_caseload: 200, utilization_pct: 83.3 },
+          { facility: 'Sonapur Sub-District Hospital', block: 'Sonapur', counsellors: 1, monthly_capacity: 120, active_caseload: 104, utilization_pct: 86.7 },
+          { facility: 'Chandrapur CHC Counselling Desk', block: 'Chandrapur', counsellors: 1, monthly_capacity: 120, active_caseload: 92, utilization_pct: 76.7 }
         ]
       },
       suggestedActions: [
@@ -146,7 +145,7 @@ export const AIAssistantView: React.FC<AIAssistantViewProps> = ({ currentUser })
           </span>
           <h2 className="text-xl font-bold text-slate-900 tracking-tight flex items-center space-x-2">
             <Bot className="w-5 h-5 text-teal-600" />
-            <span>AI Planning Assistant (Administrative Copilot)</span>
+            <span>AI-Assisted Administrative Planning Assistant</span>
           </h2>
           <p className="text-xs text-slate-500 mt-0.5">
             Strictly data-grounded analytical queries answering questions about trends, gaps, and priority actions.
@@ -156,7 +155,7 @@ export const AIAssistantView: React.FC<AIAssistantViewProps> = ({ currentUser })
         <div className="flex items-center space-x-3 text-xs">
           <div className="flex items-center space-x-1.5 font-medium text-emerald-800 bg-emerald-50 px-3 py-1.5 rounded-lg border border-emerald-200">
             <Database className="w-4 h-4 text-emerald-600" />
-            <span>Live Database Grounded (SQL Aggregates)</span>
+            <span>Synthetic Demo Database – SQL-Based Analysis</span>
           </div>
           <span className="text-[11px] font-mono text-slate-500 bg-slate-100 px-2 py-1 rounded border border-slate-200">
             NESFIC-D-29

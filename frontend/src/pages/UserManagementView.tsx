@@ -8,6 +8,21 @@ interface UserManagementViewProps {
 }
 
 export const UserManagementView: React.FC<UserManagementViewProps> = ({ currentUser }) => {
+  if (currentUser.role !== 'state_admin' && currentUser.role !== 'system_admin') {
+    return (
+      <div className="bg-amber-50 border border-amber-300 rounded-xl p-8 text-center max-w-2xl mx-auto my-12">
+        <Shield className="w-12 h-12 text-amber-600 mx-auto mb-4" />
+        <h3 className="text-base font-bold text-slate-900 mb-2">Access Restricted: Administrative Role Required</h3>
+        <p className="text-xs text-slate-600 mb-4">
+          User Management and access credential administration is restricted to <strong>State Administrator</strong> and <strong>System Administrator</strong> roles. Your current demonstration role is <strong>{currentUser.role}</strong>.
+        </p>
+        <p className="text-xs text-slate-500">
+          Switch to State Admin or System Admin using the top role switcher to evaluate user management features.
+        </p>
+      </div>
+    );
+  }
+
   const [users, setUsers] = useState<User[]>([]);
   const [loading, setLoading] = useState(true);
   const [showCreateModal, setShowCreateModal] = useState(false);

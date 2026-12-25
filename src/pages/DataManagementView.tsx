@@ -120,7 +120,7 @@ export const DataManagementView: React.FC<DataManagementViewProps> = ({ currentU
           </span>
           <h2 className="text-xl font-bold text-slate-900 tracking-tight flex items-center space-x-2">
             <Database className="w-5 h-5 text-teal-600" />
-            <span>Tele-MANAS & Programme Data Integration Hub</span>
+            <span>Proposed Tele-MANAS & Programme Data Ingestion Hub</span>
           </h2>
           <p className="text-xs text-slate-500 mt-0.5">
             CSV batch ingestion with pre-import validation preview, duplicate filtering, and automated quality metrics.

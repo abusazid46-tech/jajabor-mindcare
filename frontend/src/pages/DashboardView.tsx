@@ -91,17 +91,17 @@ export const DashboardView: React.FC<DashboardViewProps> = ({ currentUser, onNav
           <div>
             <div className="flex items-center space-x-2">
               <span className="text-xs font-bold text-teal-600 uppercase tracking-wider">
-                State Mental Health Intelligence Hub
+                Demonstration Mental Health Intelligence Hub
               </span>
               <span className="text-[10px] bg-slate-100 text-slate-600 px-1.5 py-0.5 rounded font-mono">
-                Live Data Connected
+                Synthetic Demo Dataset Connected
               </span>
             </div>
             <h2 className="text-xl font-bold text-slate-900 tracking-tight">
-              Mental Health Programme Overview & Service Demand
+              Demonstration Mental Health Intelligence Dashboard
             </h2>
             <p className="text-xs text-slate-500 mt-0.5">
-              Authorised administrative telemetry and resource telemetry for decision support.
+              Decision-support platform for administrative programme planning & early pattern identification.
             </p>
           </div>
 
@@ -120,7 +120,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({ currentUser, onNav
                 }}
                 className="px-3 py-1.5 bg-slate-50 border border-slate-300 rounded-lg text-xs font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-500"
               >
-                <option value="">All Pilot Districts (Statewide)</option>
+                <option value="">All Demonstration Districts (Statewide)</option>
                 <option value="Kamrup Metro">Kamrup Metro</option>
                 <option value="Barpeta">Barpeta</option>
               </select>
@@ -282,7 +282,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({ currentUser, onNav
                 </div>
                 <div>
                   <div className="text-xs text-slate-500 font-medium">Outreach Camps & Reach</div>
-                  <div className="text-lg font-bold text-slate-900">{data.summary.outreach_camps_completed} Camps ({data.summary.outreach_beneficiaries} Beneficiaries)</div>
+                  <div className="text-lg font-bold text-slate-900">{data.summary.outreach_camps_completed} Approved / 4 Total ({data.summary.outreach_beneficiaries} Beneficiaries)</div>
                 </div>
               </div>
               <span className="text-[11px] font-semibold text-teal-700 hover:underline">Schedule →</span>
@@ -400,7 +400,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({ currentUser, onNav
             <div className="flex items-center justify-between mb-3">
               <div>
                 <h3 className="text-sm font-bold text-slate-900">
-                  Pilot District Comparison Matrix
+                  Demonstration District Comparison Matrix
                 </h3>
                 <p className="text-xs text-slate-500">
                   Cross-district demand, capacity utilization, and referral tracking.
@@ -411,7 +411,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({ currentUser, onNav
                 className="text-xs font-semibold text-teal-700 hover:text-teal-800 flex items-center space-x-1"
               >
                 <Download className="w-3.5 h-3.5" />
-                <span>Export Official Data</span>
+                <span>Export Demo Data</span>
               </button>
             </div>
 

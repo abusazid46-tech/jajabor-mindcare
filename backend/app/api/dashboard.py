@@ -1,4 +1,5 @@
 from typing import Any, Optional, List
+from datetime import datetime, date
 from fastapi import APIRouter, Depends, Query
 from sqlalchemy.orm import Session
 from sqlalchemy import func, desc
@@ -42,9 +43,17 @@ def get_dashboard_metrics(
     if service_category:
         pr_query = pr_query.filter(ProgrammeRecord.service_category == service_category)
     if start_date:
-        pr_query = pr_query.filter(ProgrammeRecord.record_date >= start_date)
+        try:
+            s_d = datetime.strptime(str(start_date), "%Y-%m-%d").date()
+            pr_query = pr_query.filter(ProgrammeRecord.record_date >= s_d)
+        except Exception:
+            pass
     if end_date:
-        pr_query = pr_query.filter(ProgrammeRecord.record_date <= end_date)
+        try:
+            e_d = datetime.strptime(str(end_date), "%Y-%m-%d").date()
+            pr_query = pr_query.filter(ProgrammeRecord.record_date <= e_d)
+        except Exception:
+            pass
 
     total_records = pr_query.count()
 
@@ -57,7 +66,7 @@ def get_dashboard_metrics(
     if service_category:
         ref_query = ref_query.filter(ReferralRecord.service_category == service_category)
 
-    pending_refs = ref_query.filter(ReferralRecord.referral_status.in_(["New", "Pending Review", "Referred"])).count()
+    pending_refs = ref_query.filter(ReferralRecord.referral_status.in_(["New", "Pending Review", "Referred", "Follow-up Scheduled"])).count()
     completed_refs = ref_query.filter(ReferralRecord.referral_status.in_(["Follow-up Completed", "Closed"])).count()
     
     total_refs = ref_query.count()
@@ -177,7 +186,7 @@ def get_dashboard_metrics(
         
         d_pending_refs = db.query(ReferralRecord).filter(
             ReferralRecord.district == d,
-            ReferralRecord.referral_status.in_(["New", "Pending Review", "Referred"])
+            ReferralRecord.referral_status.in_(["New", "Pending Review", "Referred", "Follow-up Scheduled"])
         ).count()
         
         d_completed_refs = db.query(ReferralRecord).filter(

@@ -14,10 +14,11 @@ def get_database_url() -> str:
     # Check if in Vercel Serverless or AWS Lambda read-only environment
     if os.getenv("VERCEL") or os.getenv("AWS_LAMBDA_FUNCTION_NAME"):
         tmp_db = "/tmp/mindcare.db"
-        if not os.path.exists(tmp_db) and os.path.exists(DEFAULT_DB_FILE):
+        if os.path.exists(DEFAULT_DB_FILE):
             try:
                 import shutil
-                shutil.copy2(DEFAULT_DB_FILE, tmp_db)
+                if not os.path.exists(tmp_db) or os.path.getsize(DEFAULT_DB_FILE) != os.path.getsize(tmp_db) or os.path.getmtime(DEFAULT_DB_FILE) > os.path.getmtime(tmp_db):
+                    shutil.copy2(DEFAULT_DB_FILE, tmp_db)
             except Exception as e:
                 print(f"Warning: Failed to copy SQLite DB to /tmp: {e}")
         if os.path.exists(tmp_db):
